@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidSnap - Instant Video Downloader</title>
+    <meta name="description" content="Free video downloader for YouTube, Instagram, TikTok, Facebook, Twitter and 100+ platforms. Download HD videos instantly without registration.">
+    <meta name="keywords" content="video downloader, youtube downloader, instagram downloader, tiktok downloader, download videos, free video downloader, HD video download">
+    <meta name="author" content="VidSnap">
+    <link rel="canonical" href="http://localhost:3001/">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost:3001/">
+    <meta property="og:title" content="VidSnap - Instant Video Downloader">
+    <meta property="og:description" content="Download videos from 100+ platforms instantly. Free, fast, and secure.">
+    <meta property="og:image" content="http://localhost:3001/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="http://localhost:3001/">
+    <meta name="twitter:title" content="VidSnap - Instant Video Downloader">
+    <meta name="twitter:description" content="Download videos from 100+ platforms instantly. Free, fast, and secure.">
+    <meta name="twitter:image" content="http://localhost:3001/og-image.png">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "VidSnap",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "description": "Free online video downloader supporting YouTube, Instagram, TikTok, Facebook, Twitter and 100+ more platforms."
+    }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="gradient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+                <span>VidSnap</span>
+            </a>
+            <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="terms.html" class="nav-link"><i class="fas fa-file-contract"></i> Terms</a></li>
+                <li><a href="privacy.html" class="nav-link"><i class="fas fa-lock"></i> Privacy</a></li>
+                <li><a href="copyright.html" class="nav-link"><i class="fas fa-copyright"></i> Copyright</a></li>
+                <li><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" id="home">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+                <h1>VidSnap</h1>
+            </div>
+            <p class="tagline">Paste any video link and download instantly</p>
+        </header>
+
+        <!-- URL Input Section -->
+        <section class="input-section">
+            <div class="input-wrapper">
+                <!-- Download Mode Toggle -->
+                <div class="download-mode-selector">
+                    <button class="mode-btn active" data-mode="video" onclick="switchDownloadMode('video')">
+                        <i class="fas fa-video"></i>
+                        <span>Video</span>
+                    </button>
+                    <button class="mode-btn" data-mode="post" onclick="switchDownloadMode('post')">
+                        <i class="fas fa-images"></i>
+                        <span>Post</span>
+                    </button>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-link input-icon"></i>
+                    <input type="url" id="videoUrl" placeholder="Paste your video or post URL here..." autofocus>
+                    <button id="fetchBtn" class="fetch-btn">
+                        <span class="btn-text">Fetch</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="supported-platforms">
+                    <span>Supports:</span>
+                    <div class="platform-icons">
+                        <i class="fab fa-youtube" title="YouTube"></i>
+                        <i class="fab fa-facebook" title="Facebook"></i>
+                        <i class="fab fa-twitter" title="Twitter/X"></i>
+                        <i class="fab fa-instagram" title="Instagram"></i>
+                        <i class="fab fa-tiktok" title="TikTok"></i>
+                        <span class="more">+100 more</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+            <div class="loader">
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+            </div>
+            <p class="loading-text">Fetching video information...</p>
+        </div>
+
+        <!-- Error -->
+        <div id="error" class="error-card hidden">
+            <i class="fas fa-exclamation-circle"></i>
+            <p id="errorMessage">Something went wrong</p>
+            <button class="retry-btn" onclick="clearError()">Try Again</button>
+        </div>
+
+        <!-- Video Info & Formats -->
+        <section id="results" class="results hidden">
+            <div class="video-info-card animate-slide-up">
+                <div class="video-thumbnail">
+                    <img id="thumbnail" src="" alt="Video thumbnail">
+                    <div class="duration-badge">
+                        <i class="fas fa-clock"></i>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+                <div class="video-details">
+                    <h2 id="videoTitle" class="video-title">Video Title</h2>
+                    <div class="video-meta">
+                        <span class="uploader">
+                            <i class="fas fa-user"></i>
+                            <span id="uploader">Uploader</span>
+                        </span>
+                        <span class="views">
+                            <i class="fas fa-eye"></i>
+                            <span id="views">0</span> views
+                        </span>
+                        <span class="likes" id="likesContainer" style="display: none;">
+                            <i class="fas fa-heart"></i>
+                            <span id="likesValue">0</span>
+                        </span>
+                        <span class="comments" id="commentsContainer" style="display: none;">
+                            <i class="fas fa-comment"></i>
+                            <span id="commentsValue">0</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="formats-section animate-slide-up">
+                <div class="format-tabs">
+                    <button class="tab active" data-type="best" onclick="switchTab('best')">
+                        <i class="fas fa-crown"></i> Best Quality
+                    </button>
+                    <button class="tab" data-type="audio" onclick="switchTab('audio')">
+                        <i class="fas fa-music"></i> Audio Only
+                    </button>
+                </div>
+                <div id="formatList" class="format-list">
+                    <!-- Formats will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section-card features-section">
+            <div class="section-header">
+                <i class="fas fa-star section-icon"></i>
+                <h2>Why VidSnap?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Lightning Fast</h4>
+                    <p>Download videos at incredible speeds with our optimized servers.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Safe & Secure</h4>
+                    <p>Your privacy matters. We don't store any of your data or downloaded files.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-infinity"></i>
+                    <h4>Unlimited</h4>
+                    <p>No limits, no sign-ups, no hidden fees. Download as much as you want.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-globe"></i>
+                    <h4>100+ Platforms</h4>
+                    <p>Support for the most popular video sharing platforms worldwide.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Instructions Section -->
+        <section id="instructions" class="section-card instructions-section">
+            <div class="section-header">
+                <i class="fas fa-list-ol section-icon"></i>
+                <h2>How to Download</h2>
+            </div>
+            <div class="instructions-steps">
+                <div class="instruction-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Copy the Video URL</h4>
+                        <p>Copy the link of the video you want to download from any supported platform.</p>
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Paste in the Box Above</h4>
+                        <p>Paste the copied URL into the input field at the top of this page.</p>
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Click Fetch</h4>
+                        <p>Press the Fetch button and wait a moment while we process your video.</p>
+                    </div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Choose Format & Download</h4>
+                        <p>Select your preferred quality and format, then click Download to save the file.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section-card faq-section">
+            <div class="section-header">
+                <i class="fas fa-question-circle section-icon"></i>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Is VidSnap free to use?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! VidSnap is completely free to use. There are no hidden charges, subscription fees, or limits. Simply paste your video URL and download.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>What platforms are supported?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>VidSnap supports over 100 platforms including YouTube, Facebook, Twitter/X, Instagram, TikTok, Vimeo, Dailymotion, Twitch, and many more.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Is downloading videos legal?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Downloading videos for personal use is legal in most jurisdictions. VidSnap only facilitates downloading of publicly available content. Users are responsible for complying with their local laws and the platform's terms of service.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Will my data be stored?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We do not permanently store downloaded media files on our servers. Temporary files created during processing are automatically removed after completion. We may collect limited technical information such as IP addresses, browser type, device information, error logs, and analytics data to improve service reliability and security. We do not sell personal information to third parties.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>What video qualities are available?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer multiple quality options ranging from 144p up to 4K, depending on what's available for the video. You can also download audio-only formats in various bitrates.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Why choose VidSnap over other downloaders?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>VidSnap is designed with simplicity and speed in mind. Unlike many other downloaders, we don't require registration, have no download limits, provide the highest quality options, and prioritize user privacy. Our service works directly in your browser with no software installation needed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Progress Modal -->
+        <div id="downloadModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-download"></i> Downloading</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="progress-container">
+                        <div class="progress-ring">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="progress-bg" cx="50" cy="50" r="45"/>
+                                <circle class="progress-fill" cx="50" cy="50" r="45"/>
+                            </svg>
+                            <div class="progress-text">
+                                <span id="progressPercent">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="downloadStatus" class="download-status">Preparing download...</p>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div id="progressBar" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="cancel-btn" onclick="closeDownloadModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal hidden">
+            <div class="modal-content success-modal">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Download Complete!</h3>
+                <p id="successFileName" class="success-filename"></p>
+                <div class="success-actions">
+                    <button class="new-download-btn" onclick="resetApp()">
+                        <i class="fas fa-plus"></i> New Download
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-download"></i>
+                    <span>VidSnap</span>
+                </div>
+                <p>Your trusted video downloading solution. Fast, free, and private.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Policies</h4>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="copyright.html">Copyright / DMCA</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Platforms</h4>
+                    <a href="#">YouTube</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">TikTok</a>
+                    <a href="#">Twitter/X</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VidSnap. All rights reserved. | Built with <i class="fas fa-heart"></i> for the internet community</p>
+        </div>
+    </footer>
+
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6C5CE7" />
+                <stop offset="100%" stop-color="#00D2D3" />
+            </linearGradient>
+        </defs>
+    </svg>
+    <script>window.API_BASE_URL = '';</script>
+    <script src="script.js?v=2" defer></script>
+</body>
+</html>
